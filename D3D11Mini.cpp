@@ -13,10 +13,11 @@ WCHAR szTitle[MAX_LOADSTRING];
 WCHAR szWindowClass[MAX_LOADSTRING];
 HWND g_hWnd = nullptr;
 
-// row 0 floor top ~= -0.8 NDC. Collision half is smaller than sprite draw size.
-static constexpr float kPlayerRenderHalfX = 0.065f;
-static constexpr float kPlayerRenderHalfY = 0.095f;
-static PlayerState gPlayer = { -0.5f, -0.72f, 0.05f, 0.08f, 0.0f, 0.0f, true };
+// Render bigger for screenshots; collision stays shorter so stacked platforms don't clip the head.
+// Between row3 top(-0.2) and row5 bottom(0.0) clearance is 0.2 → halfY must stay < 0.1.
+static constexpr float kPlayerRenderHalfX = 0.088f;
+static constexpr float kPlayerRenderHalfY = 0.128f;
+static PlayerState gPlayer = { -0.5f, -0.71f, 0.055f, 0.09f, 0.0f, 0.0f, true };
 
 static void Update(float deltaTime)
 {

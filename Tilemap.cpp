@@ -25,8 +25,8 @@ namespace
 
     constexpr float kGravity = -4.5f;
     constexpr float kMoveSpeed = 1.4f;
-    // floor(top -0.8) -> upper platform(top -0.2) needs ~0.6 NDC rise; v^2/(2g) >= 0.65
-    constexpr float kJumpSpeed = 2.55f;
+    // floor(top -0.8) -> first platform(top -0.2) needs ~0.6 NDC rise; give extra margin for landing.
+    constexpr float kJumpSpeed = 2.9f;
 
     float Clamp(float value, float minV, float maxV)
     {
@@ -229,8 +229,10 @@ void Tilemap_Draw(ID3D11DeviceContext* context)
         return;
     }
 
-    const float halfW = TileWidth() * 0.5f;
-    const float halfH = TileHeight() * 0.5f;
+    // Draw slightly smaller than collision cells so bricks read smaller vs the player.
+    constexpr float kTileDrawScale = 0.82f;
+    const float halfW = TileWidth() * 0.5f * kTileDrawScale;
+    const float halfH = TileHeight() * 0.5f * kTileDrawScale;
 
     for (int row = 0; row < kMapRows; ++row)
     {
